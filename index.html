@@ -1453,7 +1453,7 @@
 </div>
 </section>
 
-<section class="students-section section" data-stage="4" id="students"><style>#students{display:block;min-height:auto;padding-block:64px}#students ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;padding:0;margin:28px 0;list-style:none}#students li>*{display:block;padding:18px;border:1px solid #17323a33;border-radius:12px;color:#425960;background:#fffaf2;font-weight:650}#students li a{background:#236641;color:white;text-decoration:underline;text-underline-offset:4px}#students li a:hover{background:#17323a}</style><h2 data-i18n="nav.students">Students</h2><ol><li><a id="csFirst" target="_blank" rel="noopener" href="/profiles/cs-001/"><span data-i18n="csLearner">Student</span> 1</a></li><li><span><span data-i18n="csLearner">Student</span> 2</span></li><li><span><span data-i18n="csLearner">Student</span> 3</span></li><li><span><span data-i18n="csLearner">Student</span> 4</span></li><li><span><span data-i18n="csLearner">Student</span> 5</span></li><li><span><span data-i18n="csLearner">Student</span> 6</span></li><li><span><span data-i18n="csLearner">Student</span> 7</span></li><li><span><span data-i18n="csLearner">Student</span> 8</span></li><li><span><span data-i18n="csLearner">Student</span> 9</span></li><li><span><span data-i18n="csLearner">Student</span> 10</span></li><li><span><span data-i18n="csLearner">Student</span> 11</span></li><li><span><span data-i18n="csLearner">Student</span> 12</span></li><li><span><span data-i18n="csLearner">Student</span> 13</span></li><li><span><span data-i18n="csLearner">Student</span> 14</span></li><li><span><span data-i18n="csLearner">Student</span> 15</span></li></ol></section>
+<section class="students-section section" data-stage="4" id="students"><style>.onlyStudents main>section:not(#students),.onlyStudents footer{display:none!important}.onlyStudents #students{padding-top:140px!important;min-height:100vh}#students{scroll-margin-top:100px;display:block;min-height:auto;padding-block:64px}#students ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;padding:0;margin:28px 0;list-style:none}#students li>*{display:block;padding:18px;border:1px solid #17323a33;border-radius:12px;color:#425960;background:#fffaf2;font-weight:650}#students li a{background:#236641;color:white;text-decoration:underline;text-underline-offset:4px}#students li a:hover{background:#17323a}</style><h2 data-i18n="nav.students">Students</h2><ol><li><a id="csFirst" target="_blank" rel="noopener" href="/profiles/cs-001/"><span data-i18n="csLearner">Student</span> 1</a></li><li><span><span data-i18n="csLearner">Student</span> 2</span></li><li><span><span data-i18n="csLearner">Student</span> 3</span></li><li><span><span data-i18n="csLearner">Student</span> 4</span></li><li><span><span data-i18n="csLearner">Student</span> 5</span></li><li><span><span data-i18n="csLearner">Student</span> 6</span></li><li><span><span data-i18n="csLearner">Student</span> 7</span></li><li><span><span data-i18n="csLearner">Student</span> 8</span></li><li><span><span data-i18n="csLearner">Student</span> 9</span></li><li><span><span data-i18n="csLearner">Student</span> 10</span></li><li><span><span data-i18n="csLearner">Student</span> 11</span></li><li><span><span data-i18n="csLearner">Student</span> 12</span></li><li><span><span data-i18n="csLearner">Student</span> 13</span></li><li><span><span data-i18n="csLearner">Student</span> 14</span></li><li><span><span data-i18n="csLearner">Student</span> 15</span></li></ol></section>
 
 <section class="partners section" data-stage="5" id="partners">
 <div class="section-heading partners-intro reveal">
@@ -1924,6 +1924,8 @@ Object.assign(window.translations.el||{},{"news.session.meta":"12 Νοεμβρί
 
     document.documentElement.setAttribute('lang', lang);
 document.querySelectorAll('[data-i18n="csLearner"]').forEach(function(e){e.textContent=({bg:'Ученик',en:'Student',mk:'Ученик',el:'Μαθητής'})[lang]||'Student'});
+document.querySelectorAll('a[data-i18n="nav.students"],a[data-i18n="footer.link.students"]').forEach(function(a){a.href='/?view=students&lang='+lang+'#students'});
+if(document.body.classList.contains('onlyStudents'))document.querySelectorAll('a[href^="#"]').forEach(function(a){a.href='/?lang='+lang+a.getAttribute('href')});
 document.getElementById('csFirst').href='/profiles/cs-001/?lang='+lang;
     if (t.metaTitle || fallback.metaTitle) document.title = t.metaTitle || fallback.metaTitle;
 
@@ -2008,7 +2010,9 @@ document.getElementById('csFirst').href='/profiles/cs-001/?lang='+lang;
       }, false);
     }
 
-    setLanguage(load('craftstep-language', 'en'));
+    var params=new URLSearchParams(location.search);
+    if(params.get('view')==='students')document.body.classList.add('onlyStudents');
+    setLanguage(['bg','en','mk','el'].includes(params.get('lang'))?params.get('lang'):load('craftstep-language','en'));
     updateProgress();
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
